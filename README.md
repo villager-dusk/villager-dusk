@@ -1,0 +1,29 @@
+# Villager Dusk
+
+I build Minecraft Forge mods and developer tools. My main project is **[Villager Dusk Lite](https://github.com/villager-dusk/villager-dusk-lite)**, where I work on Java entity AI, combat and visual effects.
+
+[CurseForge projects](https://www.curseforge.com/members/PlayedMinecraftFor114514min/projects) · [Player guides](https://villager-dusk.github.io/) · [Development videos](https://space.bilibili.com/1015730693)
+
+## Open-source projects
+
+| Project | What to explore | License |
+| --- | --- | --- |
+| [Villager Dusk Lite](https://github.com/villager-dusk/villager-dusk-lite) | [Entity and weapon changes](https://github.com/villager-dusk/villager-dusk-lite/commit/54728f6834602592e5e329b4d8a33587efd0e2ef), bounded arrow trails and [build notes](https://github.com/villager-dusk/villager-dusk-lite/blob/main/CONTRIBUTING.md) | AGPL-3.0-only for the 1.20.1 tree |
+| [Hitfeel](https://github.com/villager-dusk/hitfeel) | [Try the browser demo](https://villager-dusk.github.io/hitfeel/) to compare hitstop and camera motion, then export engine samplers. | MIT |
+| [PromptBar](https://github.com/villager-dusk/PromptBar) | Windows draft editing, context selection and [release checks](https://github.com/villager-dusk/PromptBar/actions/workflows/windows.yml) | MIT |
+
+## Rendering and compatibility
+
+I backported Argon4W’s [Accelerated Rendering](https://github.com/villager-dusk/Unoffical-AcceleratedRendering-Backport) to Forge 1.19.2. The [client mod](https://www.curseforge.com/minecraft/mc-mods/accelerated-rendering-backport) uses GPU vertex processing and integrates with shader and rendering mods. Its project metadata declares MIT. The source tree lacks a standalone license file.
+
+I also maintain public **All Rights Reserved** source snapshots. [Light Trail](https://github.com/villager-dusk/light-trail) spans three Forge versions. The [Bloody Sever II optimization notes](https://github.com/villager-dusk/bloody-sever-ii/blob/main/更新说明-2.3.0.md) explain how pose matrices and cut geometry are reused in Java.
+
+## Where players find the projects
+
+The [CurseForge catalog](https://www.curseforge.com/members/PlayedMinecraftFor114514min/projects) displayed **21 projects and 70.1K downloads** on December 23, 2026. It includes both open-source and restricted releases.
+
+- [Villager Dusk Lite](https://www.curseforge.com/minecraft/mc-mods/villager-dusk-lite) · **7.2K** across versions, including the [separately licensed 1.19.2 line](https://www.curseforge.com/minecraft/mc-mods/villager-dusk-lite/license).
+- [Lite modpack](https://www.curseforge.com/minecraft/modpacks/villager-dusk-lite-modpack) · **5.2K** for a separate bundle.
+- [Bilibili](https://space.bilibili.com/1015730693) · approximately **48K followers** across the channel. Browse the [dated development timeline](https://github.com/villager-dusk/villager-dusk-lite/blob/main/docs/maintenance-history.md) for releases and demonstrations.
+
+The two download figures are included in the catalog total. They count downloads across files and versions, without identifying unique players or installations of a particular source revision.
