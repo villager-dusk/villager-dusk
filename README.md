@@ -9,6 +9,7 @@ I build Minecraft Forge mods and developer tools. My main project is **[Villager
 | Project | What to explore | License |
 | --- | --- | --- |
 | [Villager Dusk Lite](https://github.com/villager-dusk/villager-dusk-lite) | [Entity and weapon changes](https://github.com/villager-dusk/villager-dusk-lite/commit/54728f6834602592e5e329b4d8a33587efd0e2ef), bounded arrow trails and [build notes](https://github.com/villager-dusk/villager-dusk-lite/blob/main/CONTRIBUTING.md) | AGPL-3.0-only for the 1.20.1 tree |
+| [Dying Light 2 Combat](https://github.com/villager-dusk/dying-light-2-combat) | How the [server tracks melee timing and stamina](https://github.com/villager-dusk/dying-light-2-combat/blob/main/src/main/java/mods/dyinglight2execution/MeleeCombat.java) and how [11 weapon types use six material tiers](https://github.com/villager-dusk/dying-light-2-combat/blob/main/src/main/java/mods/dyinglight2execution/Arsenal.java) | MIT |
 | [Hitfeel](https://github.com/villager-dusk/hitfeel) | [Try the browser demo](https://villager-dusk.github.io/hitfeel/) to compare hitstop and camera motion, then export engine samplers. | MIT |
 | [PromptBar](https://github.com/villager-dusk/PromptBar) | Windows draft editing, context selection and [release checks](https://github.com/villager-dusk/PromptBar/actions/workflows/windows.yml) | MIT |
 
