@@ -17,6 +17,9 @@ I build Minecraft Forge mods and developer tools. My main project is **[Villager
 
 | Pull request | Proposed change |
 | --- | --- |
+| [Courant #1490](https://github.com/Courant-Systems/Courant/pull/1490) | Use binary search to fit JavaFX labels. In a local benchmark, median time to truncate a 1,024-character label fell from 18.90 ms to 0.123 ms. |
+| [libGDX #7913](https://github.com/libgdx/libgdx/pull/7913) | Generate mipmaps after all six cubemap faces are uploaded. Verified all seven levels of a 64×64 cubemap in OpenGL. |
+| [libGDX #7912](https://github.com/libgdx/libgdx/pull/7912) | Hold the first pose of each 3D animation track until it starts, preventing models from shrinking to zero before the first keyframe. |
 | [libGDX #7911](https://github.com/libgdx/libgdx/pull/7911) | Use each layer’s tile width and height to keep visible tiles from disappearing at the edges of isometric maps. |
 | [Iris #3587](https://github.com/IrisShaders/Iris/pull/3587) | Read glyph UVs from the vertex format’s texture offset so text tangent calculations use both texture coordinates. |
 | [JSVG #198](https://github.com/weisJ/jsvg/pull/198) | Skip zero-width SVG strokes so Java2D doesn’t draw a hairline. Preserve fills and thin strokes. |
