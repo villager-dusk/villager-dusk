@@ -2,7 +2,7 @@
 
 I build Minecraft Forge mods and developer tools. My main project is **[Villager Dusk Lite](https://github.com/villager-dusk/villager-dusk-lite)**, where I work on Java entity AI, combat and visual effects.
 
-[CurseForge projects](https://www.curseforge.com/members/PlayedMinecraftFor114514min/projects) · [Player guides](https://villager-dusk.github.io/) · [Development videos](https://space.bilibili.com/1015730693)
+[Upstream PRs](#upstream-open-source-contributions) · [CurseForge projects](https://www.curseforge.com/members/PlayedMinecraftFor114514min/projects) · [Player guides](https://villager-dusk.github.io/) · [Development videos](https://space.bilibili.com/1015730693)
 
 ## Open-source projects
 
@@ -12,6 +12,15 @@ I build Minecraft Forge mods and developer tools. My main project is **[Villager
 | [Dying Light 2 Combat](https://github.com/villager-dusk/dying-light-2-combat) | How the [server tracks melee timing and stamina](https://github.com/villager-dusk/dying-light-2-combat/blob/main/src/main/java/mods/dyinglight2execution/MeleeCombat.java) and how [11 weapon types use six material tiers](https://github.com/villager-dusk/dying-light-2-combat/blob/main/src/main/java/mods/dyinglight2execution/Arsenal.java) | MIT |
 | [Hitfeel](https://github.com/villager-dusk/hitfeel) | [Try the browser demo](https://villager-dusk.github.io/hitfeel/) to compare hitstop and camera motion, then export engine samplers. | MIT |
 | [PromptBar](https://github.com/villager-dusk/PromptBar) | Windows draft editing, context selection and [release checks](https://github.com/villager-dusk/PromptBar/actions/workflows/windows.yml) | MIT |
+
+## Upstream Open Source Contributions
+
+| Pull request | Proposed change |
+| --- | --- |
+| [libGDX #7911](https://github.com/libgdx/libgdx/pull/7911) | Use each layer’s tile width and height to keep visible tiles from disappearing at the edges of isometric maps. |
+| [Iris #3587](https://github.com/IrisShaders/Iris/pull/3587) | Read glyph UVs from the vertex format’s texture offset so text tangent calculations use both texture coordinates. |
+| [JSVG #198](https://github.com/weisJ/jsvg/pull/198) | Skip zero-width SVG strokes so Java2D doesn’t draw a hairline. Preserve fills and thin strokes. |
+| [Iris #3586](https://github.com/IrisShaders/Iris/pull/3586) | Restore European Portuguese in the shader menu by using Minecraft’s `pt_pt` locale key and correcting four labels. |
 
 ## Rendering and compatibility
 
