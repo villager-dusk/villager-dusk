@@ -17,6 +17,9 @@ I build Minecraft Forge mods and developer tools. My main project is **[Villager
 
 | Pull request | Proposed change |
 | --- | --- |
+| [SimpleClans #483](https://github.com/RoinujNosde/SimpleClans/pull/483) | Avoid remeasuring Minecraft chat text after each cut or added space. In a local 100-row test, median formatting time fell from 13.13 s to 42.9 ms with identical output. |
+| [JCodec #524](https://github.com/jcodec/jcodec/pull/524) | Fix VP8 keyframe prediction and loop filtering. The first decoded frame matched the libvpx reference checksum for all five samples in the issue. |
+| [Gaia3D #64](https://github.com/Gaia3D/mago-3d-terrainer/pull/64) | Decode each terrain index buffer once. On a synthetic mesh with 5,000 triangles and 16-bit indices, median read time fell from 74.64 ms to 0.95 ms. |
 | [Courant #1490](https://github.com/Courant-Systems/Courant/pull/1490) | Use binary search to fit JavaFX labels. In a local benchmark, median time to truncate a 1,024-character label fell from 18.90 ms to 0.123 ms. |
 | [libGDX #7913](https://github.com/libgdx/libgdx/pull/7913) | Generate mipmaps after all six cubemap faces are uploaded. Verified all seven levels of a 64×64 cubemap in OpenGL. |
 | [libGDX #7912](https://github.com/libgdx/libgdx/pull/7912) | Hold the first pose of each 3D animation track until it starts, preventing models from shrinking to zero before the first keyframe. |
