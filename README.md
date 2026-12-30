@@ -18,6 +18,9 @@ I build Minecraft Forge mods and developer tools. My main project is **[Villager
 | Pull request | Contribution |
 | --- | --- |
 | [libGDX #7911](https://github.com/libgdx/libgdx/pull/7911) | **[Merged into `master`](https://github.com/libgdx/libgdx/commit/57ff8e8013177e3930955761fc7622784736274a)** · Fixed isometric tile culling so visible tiles no longer disappear at the viewport edges when a layer’s tiles have an aspect ratio other than 2:1. |
+| [libGDX #7916](https://github.com/libgdx/libgdx/pull/7916) | Keep partial tiles from sampling neighboring sprites when a texture region is flipped. All 60 OpenGL test cases matched the expected pixels. |
+| [algs4 #138](https://github.com/kevin-wayne/algs4/pull/138) | Avoid copying the remaining input after each LZW codeword. In a local 64 KiB test, median compression time fell from 221.56 ms to 34.52 ms with byte-identical output. |
+| [PlantUML #3189](https://github.com/plantuml/plantuml/pull/3189) | Exclude pauses and days off when shading rounded Gantt bars. A task at 50% now appears half complete even when a pause splits the bar in two. |
 | [SimpleClans #483](https://github.com/RoinujNosde/SimpleClans/pull/483) | Avoid remeasuring Minecraft chat text after each cut or added space. In a local 100-row test, median formatting time fell from 13.13 s to 42.9 ms with identical output. |
 | [JCodec #524](https://github.com/jcodec/jcodec/pull/524) | Fix VP8 keyframe prediction and loop filtering. The first decoded frame matched the libvpx reference checksum for all five samples in the issue. |
 | [Gaia3D #64](https://github.com/Gaia3D/mago-3d-terrainer/pull/64) | Decode each terrain index buffer once. On a synthetic mesh with 5,000 triangles and 16-bit indices, median read time fell from 74.64 ms to 0.95 ms. |
