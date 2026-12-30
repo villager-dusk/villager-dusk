@@ -15,15 +15,15 @@ I build Minecraft Forge mods and developer tools. My main project is **[Villager
 
 ## Upstream Open Source Contributions
 
-| Pull request | Proposed change |
+| Pull request | Contribution |
 | --- | --- |
+| [libGDX #7911](https://github.com/libgdx/libgdx/pull/7911) | **[Merged into `master`](https://github.com/libgdx/libgdx/commit/57ff8e8013177e3930955761fc7622784736274a)** · Fixed isometric tile culling so visible tiles no longer disappear at the viewport edges when a layer’s tiles have an aspect ratio other than 2:1. |
 | [SimpleClans #483](https://github.com/RoinujNosde/SimpleClans/pull/483) | Avoid remeasuring Minecraft chat text after each cut or added space. In a local 100-row test, median formatting time fell from 13.13 s to 42.9 ms with identical output. |
 | [JCodec #524](https://github.com/jcodec/jcodec/pull/524) | Fix VP8 keyframe prediction and loop filtering. The first decoded frame matched the libvpx reference checksum for all five samples in the issue. |
 | [Gaia3D #64](https://github.com/Gaia3D/mago-3d-terrainer/pull/64) | Decode each terrain index buffer once. On a synthetic mesh with 5,000 triangles and 16-bit indices, median read time fell from 74.64 ms to 0.95 ms. |
 | [Courant #1490](https://github.com/Courant-Systems/Courant/pull/1490) | Use binary search to fit JavaFX labels. In a local benchmark, median time to truncate a 1,024-character label fell from 18.90 ms to 0.123 ms. |
 | [libGDX #7913](https://github.com/libgdx/libgdx/pull/7913) | Generate mipmaps after all six cubemap faces are uploaded. Verified all seven levels of a 64×64 cubemap in OpenGL. |
 | [libGDX #7912](https://github.com/libgdx/libgdx/pull/7912) | Hold the first pose of each 3D animation track until it starts, preventing models from shrinking to zero before the first keyframe. |
-| [libGDX #7911](https://github.com/libgdx/libgdx/pull/7911) | Use each layer’s tile width and height to keep visible tiles from disappearing at the edges of isometric maps. |
 | [Iris #3587](https://github.com/IrisShaders/Iris/pull/3587) | Read glyph UVs from the vertex format’s texture offset so text tangent calculations use both texture coordinates. |
 | [JSVG #198](https://github.com/weisJ/jsvg/pull/198) | Skip zero-width SVG strokes so Java2D doesn’t draw a hairline. Preserve fills and thin strokes. |
 | [Iris #3586](https://github.com/IrisShaders/Iris/pull/3586) | Restore European Portuguese in the shader menu by using Minecraft’s `pt_pt` locale key and correcting four labels. |
