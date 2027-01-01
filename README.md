@@ -18,6 +18,9 @@ I build Minecraft Forge mods and developer tools. My main project is **[Villager
 | Pull request | Contribution |
 | --- | --- |
 | [libGDX #7911](https://github.com/libgdx/libgdx/pull/7911) | **[Merged into `master`](https://github.com/libgdx/libgdx/commit/57ff8e8013177e3930955761fc7622784736274a)** · Fixed isometric tile culling so visible tiles no longer disappear at the viewport edges when a layer’s tiles have an aspect ratio other than 2:1. |
+| [libGDX #7918](https://github.com/libgdx/libgdx/pull/7918) | Apply letter spacing after the first glyph in Hiero’s Java and Native previews. All 60 measured gaps matched the expected spacing after the fix. |
+| [JFreeChart #505](https://github.com/jfree/jfreechart/pull/505) | Interpolate horizontal splines along the domain axis so repeated values don’t break the curve. Close two-point fills at the correct baseline. |
+| [PlantUML #3197](https://github.com/plantuml/plantuml/pull/3197) | Keep labels that extend beyond short Gantt bars from overlapping notes on earlier rows. Added a Vega SVG regression test. |
 | [libGDX #7916](https://github.com/libgdx/libgdx/pull/7916) | Keep partial tiles from sampling neighboring sprites when a texture region is flipped. All 60 OpenGL test cases matched the expected pixels. |
 | [algs4 #138](https://github.com/kevin-wayne/algs4/pull/138) | Avoid copying the remaining input after each LZW codeword. In a local 64 KiB test, median compression time fell from 221.56 ms to 34.52 ms with byte-identical output. |
 | [PlantUML #3189](https://github.com/plantuml/plantuml/pull/3189) | Exclude pauses and days off when shading rounded Gantt bars. A task at 50% now appears half complete even when a pause splits the bar in two. |
