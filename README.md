@@ -1,38 +1,52 @@
 # Villager Dusk
 
-I build Minecraft Forge mods and developer tools. My main project is **[Villager Dusk Lite](https://github.com/villager-dusk/villager-dusk-lite)**, where I work on Java entity AI, combat and visual effects.
+I focus on **Java performance optimization** in games, graphics and data processing. I measure where time and memory go, remove repeated work, and check that the output stays correct.
 
-[Upstream PRs](#upstream-open-source-contributions) · [CurseForge projects](https://www.curseforge.com/members/PlayedMinecraftFor114514min/projects) · [Player guides](https://villager-dusk.github.io/) · [Development videos](https://space.bilibili.com/1015730693)
+I maintain **[Villager Dusk Lite](https://github.com/villager-dusk/villager-dusk-lite)**, a Minecraft Forge combat mod. I changed its projectile renderer so both strips of a trail [share up to 20 recent positions](https://github.com/villager-dusk/villager-dusk-lite/commit/4bc93c44470574566303fa2f8c6326678c04d667) across frames without copying the list.
+
+[Benchmarks](#java-performance-benchmarks) · [Upstream PRs](#upstream-open-source-contributions) · [CurseForge projects](https://www.curseforge.com/members/PlayedMinecraftFor114514min/projects) · [Player guides](https://villager-dusk.github.io/) · [Development videos](https://space.bilibili.com/1015730693)
+
+## Upstream Open Source Contributions
+
+**[libGDX #7911](https://github.com/libgdx/libgdx/pull/7911) · [Merged into `master`](https://github.com/libgdx/libgdx/commit/57ff8e8013177e3930955761fc7622784736274a)** — I fixed isometric tile culling so visible tiles stay on screen at the viewport edges, even when the tiles have an aspect ratio other than 2:1.
+
+### Java performance benchmarks
+
+I timed each proposed change locally using the same input before and after. The table shows median times for the operations listed. Each PR includes the setup and correctness checks.
+
+| Pull request | What I changed and measured | Before | After |
+| --- | --- | ---: | ---: |
+| [algs4 #138](https://github.com/kevin-wayne/algs4/pull/138) | Compressed 64 KiB of seeded random data with LZW. A cursor avoids copying the remaining input after each codeword. | 221.56 ms | **34.52 ms** |
+| [SimpleClans #483](https://github.com/RoinujNosde/SimpleClans/pull/483) | Formatted 100 Minecraft chat rows without remeasuring the text after every cut or added space. | 13.13 s | **42.9 ms** |
+| [Gaia3D #64](https://github.com/Gaia3D/mago-3d-terrainer/pull/64) | Loaded a synthetic tile with 5,000 triangles by decoding the 16-bit index buffer once. | 74.64 ms | **0.95 ms** |
+| [Courant #1490](https://github.com/Courant-Systems/Courant/pull/1490) | Truncated a 1,024-character JavaFX label using binary search to find the longest prefix that fits. | 18.90 ms | **0.123 ms** |
+
+In the LZW benchmark, the calling thread’s cumulative allocation per compression fell from **1,949.18 MiB to 3.78 MiB**. I also checked 132 inputs against the original encoder. All produced byte-identical output and decoded back to the original data.
+
+### Rendering, animation and compatibility
+
+| Pull request | Contribution |
+| --- | --- |
+| [libGDX #7918](https://github.com/libgdx/libgdx/pull/7918) | Apply letter spacing after the first glyph in Hiero’s Java and Native previews. All 60 measured gaps matched the expected spacing after the fix. |
+| [JFreeChart #505](https://github.com/jfree/jfreechart/pull/505) | Interpolate horizontal splines along the domain axis so repeated values don’t break the curve. Close two-point fills at the correct baseline. |
+| [PlantUML #3197](https://github.com/plantuml/plantuml/pull/3197) | Keep labels that extend beyond short Gantt bars from overlapping notes on earlier rows. Added a Vega SVG regression test. |
+| [libGDX #7916](https://github.com/libgdx/libgdx/pull/7916) | Keep partial tiles from sampling neighboring sprites when a texture region is flipped. All 60 OpenGL test cases matched the expected pixels. |
+| [PlantUML #3189](https://github.com/plantuml/plantuml/pull/3189) | Exclude pauses and days off when shading rounded Gantt bars. A task at 50% now appears half complete even when a pause splits the bar in two. |
+| [JCodec #524](https://github.com/jcodec/jcodec/pull/524) | Fix VP8 keyframe prediction and loop filtering. The first decoded frame matched the libvpx reference checksum for all five samples in the issue. |
+| [libGDX #7913](https://github.com/libgdx/libgdx/pull/7913) | Generate mipmaps after all six cubemap faces are uploaded. Verified all seven levels of a 64×64 cubemap in OpenGL. |
+| [libGDX #7912](https://github.com/libgdx/libgdx/pull/7912) | Hold the first pose of each 3D animation track until it starts, preventing models from shrinking to zero before the first keyframe. |
+| [Iris #3587](https://github.com/IrisShaders/Iris/pull/3587) | Read glyph UVs from the vertex format’s texture offset so text tangent calculations use both texture coordinates. |
+| [JSVG #198](https://github.com/weisJ/jsvg/pull/198) | **Closed without merge** · Proposed skipping zero-width SVG strokes in Java2D while preserving fills and thin strokes. |
+| [Iris #3586](https://github.com/IrisShaders/Iris/pull/3586) | Restore European Portuguese in the shader menu by using Minecraft’s `pt_pt` locale key and correcting four labels. |
 
 ## Open-source projects
 
 | Project | What to explore | License |
 | --- | --- | --- |
-| [Villager Dusk Lite](https://github.com/villager-dusk/villager-dusk-lite) | [Entity and weapon changes](https://github.com/villager-dusk/villager-dusk-lite/commit/54728f6834602592e5e329b4d8a33587efd0e2ef), bounded arrow trails and [build notes](https://github.com/villager-dusk/villager-dusk-lite/blob/main/CONTRIBUTING.md) | AGPL-3.0-only for the 1.20.1 tree |
+| [Villager Dusk Lite](https://github.com/villager-dusk/villager-dusk-lite) | [Entity and weapon changes](https://github.com/villager-dusk/villager-dusk-lite/commit/54728f6834602592e5e329b4d8a33587efd0e2ef), entity AI, bounded projectile trails and [build notes](https://github.com/villager-dusk/villager-dusk-lite/blob/main/CONTRIBUTING.md) | AGPL-3.0-only for the 1.20.1 tree |
 | [Dying Light 2 Combat](https://github.com/villager-dusk/dying-light-2-combat) | How the [server tracks melee timing and stamina](https://github.com/villager-dusk/dying-light-2-combat/blob/main/src/main/java/mods/dyinglight2execution/MeleeCombat.java) and how [11 weapon types use six material tiers](https://github.com/villager-dusk/dying-light-2-combat/blob/main/src/main/java/mods/dyinglight2execution/Arsenal.java) | MIT |
 | [Hitfeel](https://github.com/villager-dusk/hitfeel) | [Try the browser demo](https://villager-dusk.github.io/hitfeel/) to compare hitstop and camera motion, then export engine samplers. | MIT |
 | [PromptBar](https://github.com/villager-dusk/PromptBar) | Windows draft editing, context selection and [release checks](https://github.com/villager-dusk/PromptBar/actions/workflows/windows.yml) | MIT |
-
-## Upstream Open Source Contributions
-
-| Pull request | Contribution |
-| --- | --- |
-| [libGDX #7911](https://github.com/libgdx/libgdx/pull/7911) | **[Merged into `master`](https://github.com/libgdx/libgdx/commit/57ff8e8013177e3930955761fc7622784736274a)** · Fixed isometric tile culling so visible tiles no longer disappear at the viewport edges when a layer’s tiles have an aspect ratio other than 2:1. |
-| [libGDX #7918](https://github.com/libgdx/libgdx/pull/7918) | Apply letter spacing after the first glyph in Hiero’s Java and Native previews. All 60 measured gaps matched the expected spacing after the fix. |
-| [JFreeChart #505](https://github.com/jfree/jfreechart/pull/505) | Interpolate horizontal splines along the domain axis so repeated values don’t break the curve. Close two-point fills at the correct baseline. |
-| [PlantUML #3197](https://github.com/plantuml/plantuml/pull/3197) | Keep labels that extend beyond short Gantt bars from overlapping notes on earlier rows. Added a Vega SVG regression test. |
-| [libGDX #7916](https://github.com/libgdx/libgdx/pull/7916) | Keep partial tiles from sampling neighboring sprites when a texture region is flipped. All 60 OpenGL test cases matched the expected pixels. |
-| [algs4 #138](https://github.com/kevin-wayne/algs4/pull/138) | Avoid copying the remaining input after each LZW codeword. In a local 64 KiB test, median compression time fell from 221.56 ms to 34.52 ms with byte-identical output. |
-| [PlantUML #3189](https://github.com/plantuml/plantuml/pull/3189) | Exclude pauses and days off when shading rounded Gantt bars. A task at 50% now appears half complete even when a pause splits the bar in two. |
-| [SimpleClans #483](https://github.com/RoinujNosde/SimpleClans/pull/483) | Avoid remeasuring Minecraft chat text after each cut or added space. In a local 100-row test, median formatting time fell from 13.13 s to 42.9 ms with identical output. |
-| [JCodec #524](https://github.com/jcodec/jcodec/pull/524) | Fix VP8 keyframe prediction and loop filtering. The first decoded frame matched the libvpx reference checksum for all five samples in the issue. |
-| [Gaia3D #64](https://github.com/Gaia3D/mago-3d-terrainer/pull/64) | Decode each terrain index buffer once. On a synthetic mesh with 5,000 triangles and 16-bit indices, median read time fell from 74.64 ms to 0.95 ms. |
-| [Courant #1490](https://github.com/Courant-Systems/Courant/pull/1490) | Use binary search to fit JavaFX labels. In a local benchmark, median time to truncate a 1,024-character label fell from 18.90 ms to 0.123 ms. |
-| [libGDX #7913](https://github.com/libgdx/libgdx/pull/7913) | Generate mipmaps after all six cubemap faces are uploaded. Verified all seven levels of a 64×64 cubemap in OpenGL. |
-| [libGDX #7912](https://github.com/libgdx/libgdx/pull/7912) | Hold the first pose of each 3D animation track until it starts, preventing models from shrinking to zero before the first keyframe. |
-| [Iris #3587](https://github.com/IrisShaders/Iris/pull/3587) | Read glyph UVs from the vertex format’s texture offset so text tangent calculations use both texture coordinates. |
-| [JSVG #198](https://github.com/weisJ/jsvg/pull/198) | Skip zero-width SVG strokes so Java2D doesn’t draw a hairline. Preserve fills and thin strokes. |
-| [Iris #3586](https://github.com/IrisShaders/Iris/pull/3586) | Restore European Portuguese in the shader menu by using Minecraft’s `pt_pt` locale key and correcting four labels. |
 
 ## Rendering and compatibility
 
